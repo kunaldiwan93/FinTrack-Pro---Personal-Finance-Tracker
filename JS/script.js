@@ -14,17 +14,17 @@ if (!loggedUser) {
 
 //* Globely Acces variables 
 
-let uName = loggedUser.name.toUpperCase()
-let uCurrency = loggedUser.uCurrency
-let uCurrentBal = loggedUser.uCurrentBal;
-let transactionArray = loggedUser.uTransactions || []
+let uName = loggedUser && loggedUser.name ? loggedUser.name.toUpperCase() : ""
+let uCurrency = loggedUser ? loggedUser.uCurrency : "₹"
+let uCurrentBal = loggedUser ? loggedUser.uCurrentBal : 0;
+let transactionArray = loggedUser ? (loggedUser.uTransactions || []) : []
 
 
 //edit
 let editTransactionIndex = null;
 
 //chart 
-const chartBox = document.querySelector('#chartBox') 
+const chartBox = document.querySelector('#chartBox')
 
 
 //* Dash Board Variables 
@@ -134,7 +134,7 @@ const saveChagesFunction = function () {
 
     const saveChangeBtn = document.querySelector('#saveChangeBtn')
     const saveForm = document.querySelector('.setting form')
-    
+
     saveForm.addEventListener('submit', (e) => {
 
         e.preventDefault()
@@ -172,7 +172,7 @@ const showProfile = function () {
 // Render Balenc Income Expense TotalTransactions 
 
 
-const renderUI = function(tType, amount = 0) {
+const renderUI = function (tType, amount = 0) {
 
     let totalTransaction = 0;
     let totalIncome = 0;
@@ -180,14 +180,14 @@ const renderUI = function(tType, amount = 0) {
     let balance = 0;
 
 
- totalTransaction = transactionArray.length;
+    totalTransaction = transactionArray.length;
 
-transactionArray.forEach(obj => {
-    if (obj.type === 'Income') balance += obj.amount;
-    else balance -= obj.amount;
-});
+    transactionArray.forEach(obj => {
+        if (obj.type === 'Income') balance += obj.amount;
+        else balance -= obj.amount;
+    });
 
-loggedUser.uCurrentBal = balance;
+    loggedUser.uCurrentBal = balance;
 
     localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
 
@@ -205,72 +205,72 @@ loggedUser.uCurrentBal = balance;
     totalIncomeTag.textContent = `${totalIncome}.00  ${uCurrency}`
     totalExpenseTag.textContent = `${totalExpense}.00 ${uCurrency}`
 
-    
-    chartRenderUi(totalIncome ,totalExpense) 
+
+    chartRenderUi(totalIncome, totalExpense)
     renderTransactionFunction(transactionArray)
 
 }
 
 
 // Chart Render Funtion
- let newChart =   new Chart(chartBox, {
+let newChart = new Chart(chartBox, {
 
-        type: 'bar',
+    type: 'bar',
 
-        data: {
-            labels: ['Income vs Expense'],  //x 
+    data: {
+        labels: ['Income vs Expense'],  //x 
 
-            datasets: [
-                {
-                    label: 'Icome',
-                    data: [0], //y
+        datasets: [
+            {
+                label: 'Icome',
+                data: [0], //y
 
-                    backgroundColor: '#026d2b',
-                    borderRadius: '5'
+                backgroundColor: '#026d2b',
+                borderRadius: '5'
 
-                },
-
-                {
-                    label: 'Expense',
-                    data: [0], //y
-
-                    backgroundColor: '#a20000',
-                    borderRadius: '5'
-
-                },
-
-
-            ],
-        },
-
-        options: {
-
-            responsive: true,
-
-            plugins: {
-                legend: {
-                    position: 'top'
-                }
             },
 
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
+            {
+                label: 'Expense',
+                data: [0], //y
+
+                backgroundColor: '#a20000',
+                borderRadius: '5'
+
             },
+
+
+        ],
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+            legend: {
+                position: 'top'
+            }
         },
-    })
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        },
+    },
+})
 
 
 // console.log( newChart.data.datasets[0].data[0] ,newChart.data.datasets[1].data[0]);
-    
 
-function chartRenderUi(totalIncome , totalExpense) {
+
+function chartRenderUi(totalIncome, totalExpense) {
 
     // console.log(totalIncome , totalExpense);
-    
-   newChart.data.datasets[0].data[0] = totalIncome 
-   newChart.data.datasets[1].data[0] = totalExpense 
+
+    newChart.data.datasets[0].data[0] = totalIncome
+    newChart.data.datasets[1].data[0] = totalExpense
 
 }
 
@@ -364,7 +364,7 @@ const resetFunction = function () {
 
     resetBtn.addEventListener('click', () => {
 
-    let res = confirm("WARNING this will Delete ❌ all Transaction Data")
+        let res = confirm("WARNING this will Delete ❌ all Transaction Data")
 
         if (res) {
 
@@ -415,7 +415,7 @@ const editHandle = function (index) {
     amountInp.value = editTransactionObj.amount
     descInp.value = editTransactionObj.description
     dateInp.value = editTransactionObj.date
-    categaroyInp.value = editTransactionObj.category  
+    categaroyInp.value = editTransactionObj.category
     transactioInputBox.style.display = 'flex'
 }
 
@@ -455,80 +455,80 @@ const deleteHandle = function (index) {
 
 //* Add Transaction Board  
 
-const addTransactionBoardFunction = function(){
-    
-addTrasactinBtn.addEventListener('click', () => {
-    transactioInputBox.style.display = 'flex'
-    dateInp.value = null;
-    
+const addTransactionBoardFunction = function () {
 
-})
-
-crossBtn.addEventListener('click', () => {
-    transactioInputBox.style.display = 'none'
-})
-
-//* Add Transaction Event handler 
+    addTrasactinBtn.addEventListener('click', () => {
+        transactioInputBox.style.display = 'flex'
+        dateInp.value = null;
 
 
-transactionForm.addEventListener('submit', (e) => {
+    })
 
-    e.preventDefault() 
-    transactioInputBox.style.display = 'none'
-    let type = typeInp.value
-    let description = descInp.value
-    let amount = Number(amountInp.value)
-    let date = dateInp.value
-    let category = categaroyInp.value
+    crossBtn.addEventListener('click', () => {
+        transactioInputBox.style.display = 'none'
+    })
+
+    //* Add Transaction Event handler 
 
 
-    if (editTransactionIndex != null) {
+    transactionForm.addEventListener('submit', (e) => {
 
-        transactionArray[editTransactionIndex].type = type;
-        transactionArray[editTransactionIndex].description = description;
-        transactionArray[editTransactionIndex].amount = amount;
-        transactionArray[editTransactionIndex].date = date;
-        transactionArray[editTransactionIndex].category = category;
+        e.preventDefault()
+        transactioInputBox.style.display = 'none'
+        let type = typeInp.value
+        let description = descInp.value
+        let amount = Number(amountInp.value)
+        let date = dateInp.value
+        let category = categaroyInp.value
 
-        localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
-        transactionForm.reset()
 
-        location.reload();
+        if (editTransactionIndex != null) {
 
-        renderUI(type , amount)
+            transactionArray[editTransactionIndex].type = type;
+            transactionArray[editTransactionIndex].description = description;
+            transactionArray[editTransactionIndex].amount = amount;
+            transactionArray[editTransactionIndex].date = date;
+            transactionArray[editTransactionIndex].category = category;
 
-    } else {
+            localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
+            transactionForm.reset()
 
-        let newtransction = {
-            type,
-            description,
-            amount,
-            date,
-            category
+            location.reload();
+
+            renderUI(type, amount)
+
+        } else {
+
+            let newtransction = {
+                type,
+                description,
+                amount,
+                date,
+                category
+            }
+
+            transactionArray.push(newtransction)
+
+            loggedUser.uTransactions = transactionArray
+
+            localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
+
+            transactionForm.reset()
+
+            location.reload();
+
+            renderUI(type, amount);
+
         }
-
-        transactionArray.push(newtransction)
-
-        loggedUser.uTransactions = transactionArray
-
-        localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
-
-        transactionForm.reset()
-
-        location.reload();
-
-        renderUI(type, amount);
-
-    }
-}) 
+    })
 
 
 }
 
 //* Search and Filter 
 
-const searchAndFilterFuction = function(){
-        
+const searchAndFilterFuction = function () {
+
     const searchInp = document.querySelector('#searchInp')
     const filterInp = document.querySelector('#filterInp')
 
@@ -560,22 +560,22 @@ const searchAndFilterFuction = function(){
 //*sidebar and menu Open in Mobile and desktop view 
 
 
-const menuAndSideBarOpenFunction = function(){
- 
-    
-const sidebar = document.querySelector('.sidebar')
-
-const menuIcon = document.querySelector('.mainContent nav .menuIcon i')
-
-const closeSidebar = document.querySelector('.sec-1 .sidebar  i')
+const menuAndSideBarOpenFunction = function () {
 
 
-menuIcon.addEventListener('click',()=>{
-       sidebar.style.display = 'flex'
-})
-closeSidebar.addEventListener('click',()=>{
-       sidebar.style.display = 'none'
-})
+    const sidebar = document.querySelector('.sidebar')
+
+    const menuIcon = document.querySelector('.mainContent nav .menuIcon i')
+
+    const closeSidebar = document.querySelector('.sec-1 .sidebar  i')
+
+
+    menuIcon.addEventListener('click', () => {
+        sidebar.style.display = 'flex'
+    })
+    closeSidebar.addEventListener('click', () => {
+        sidebar.style.display = 'none'
+    })
 
 
 }
@@ -586,7 +586,7 @@ showProfile()
 
 logoutFuction()
 
-dashBoardAndSettingOpenFunction() 
+dashBoardAndSettingOpenFunction()
 
 saveChagesFunction()
 
